@@ -1,0 +1,41 @@
+{
+  "raw_row_count": 10000,
+  "clean_row_count": 10000,
+  "raw_column_count": 55,
+  "clean_column_count": 87,
+  "duplicate_rows_in_raw": 0,
+  "data_quality_flags": {
+    "income_anomalies_fixed": 24,
+    "joint_income_fallbacks": 24,
+    "median_income_imputations": 0,
+    "dti_missing_imputed": 24,
+    "dti_extreme_gt_50": 165,
+    "emp_length_missing": 817,
+    "extreme_loan_amount_iqr_or_domain": 0,
+    "invalid_loan_amount_domain": 0,
+    "lti_outlier_gt_60pct": 428,
+    "status_anomalies": 0
+  },
+  "portfolio_kpis": {
+    "total_loans": 10000,
+    "total_loan_volume": 163619225.0,
+    "avg_loan_amount": 16361.92,
+    "avg_interest_rate_pct": 12.43,
+    "avg_effective_dti_pct": 19.3,
+    "defaulted_loans_count": 111,
+    "default_rate_pct": 1.11,
+    "strict_default_count": 73,
+    "strict_default_rate_pct": 0.73,
+    "at_risk_incl_grace_count": 178,
+    "at_risk_rate_pct": 1.78,
+    "exposure_at_default_usd": 1822734.25
+  },
+  "warehouse_table_row_counts": {
+    "dim_risk_band": 4,
+    "dim_loan_status": 6,
+    "dim_loan_product": 768,
+    "dim_date": 3,
+    "dim_borrower": 10000,
+    "fact_loans": 10000
+  }
+}

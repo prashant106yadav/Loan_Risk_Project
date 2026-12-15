@@ -1,0 +1,5 @@
+risk_band_id,risk_band_code,risk_band_name,min_score,max_score,typical_grades,policy_action
+1,RB1,Low Risk,0.0,29.99,A - B,Standard Auto-Approve / Prime Pricing
+2,RB2,Moderate Risk,30.0,49.99,B - C,Standard Underwriting / Income Check
+3,RB3,High Risk,50.0,69.99,D - E,Manual Review / Tighter DTI Cap
+4,RB4,Critical Risk,70.0,100.0,E - G,Senior Risk Sign-off / Collateral or Decline

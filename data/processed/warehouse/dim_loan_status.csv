@@ -1,0 +1,7 @@
+status_id,loan_status_clean,status_category,is_default,is_strict_default,is_at_risk
+1,Charged Off,Charge-Off (Default),1,1,1
+2,Current,Performing,0,0,0
+3,Fully Paid,Settled,0,0,0
+4,In Grace Period,Watchlist / Grace,0,0,1
+5,Late (16-30 days),Early Delinquency (Default),1,0,1
+6,Late (31-120 days),Severe Delinquency (Default),1,1,1

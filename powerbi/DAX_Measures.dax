@@ -1,0 +1,79 @@
+// =============================================================================
+// File: DAX_Measures.dax
+// Project: Loan Default Analysis and Risk Dashboard
+// Purpose: Copy-paste DAX measures for Power BI Desktop Star Schema model.
+//          Assumes table names: fact_loans, dim_borrower, dim_loan_product,
+//          dim_risk_band, dim_loan_status, dim_date.
+// =============================================================================
+
+Total Loans =
+COUNT ( fact_loans[loan_id] )
+
+Total Loan Volume =
+SUM ( fact_loans[loan_amount] )
+
+Average Loan Amount =
+AVERAGE ( fact_loans[loan_amount] )
+
+Defaulted Loans =
+SUM ( fact_loans[is_default] )
+
+Strict Default Loans =
+SUM ( fact_loans[is_strict_default] )
+
+At Risk Loans Incl Grace =
+SUM ( fact_loans[is_at_risk] )
+
+Default Rate % =
+DIVIDE ( [Defaulted Loans], [Total Loans], 0 )
+
+Strict Default Rate % =
+DIVIDE ( [Strict Default Loans], [Total Loans], 0 )
+
+At Risk Rate % =
+DIVIDE ( [At Risk Loans Incl Grace], [Total Loans], 0 )
+
+Exposure at Default =
+SUM ( fact_loans[exposure_at_default] )
+
+EAD Share of Volume % =
+DIVIDE ( [Exposure at Default], [Total Loan Volume], 0 )
+
+Weighted Avg Interest Rate % =
+DIVIDE (
+    SUMX ( fact_loans, fact_loans[interest_rate] * fact_loans[loan_amount] ),
+    [Total Loan Volume],
+    0
+) / 100
+
+Avg Effective DTI % =
+AVERAGE ( fact_loans[effective_dti] ) / 100
+
+Avg Risk Score =
+AVERAGE ( fact_loans[risk_score] )
+
+Share of All Defaults % =
+DIVIDE (
+    [Defaulted Loans],
+    CALCULATE ( [Defaulted Loans], ALL ( fact_loans ) ),
+    0
+)
+
+Portfolio Share % =
+DIVIDE (
+    [Total Loans],
+    CALCULATE ( [Total Loans], ALL ( fact_loans ) ),
+    0
+)
+
+Principal Recovery Rate % =
+DIVIDE (
+    SUM ( fact_loans[paid_principal] ),
+    [Total Loan Volume],
+    0
+)
+
+Dynamic Selection Subtitle =
+"Active Scope: " & FORMAT ( [Total Loans], "#,##0" ) & " Loans | Default Rate: "
+    & FORMAT ( [Default Rate %], "0.00%" ) & " | EAD: "
+    & FORMAT ( [Exposure at Default], "$#,##0" )
